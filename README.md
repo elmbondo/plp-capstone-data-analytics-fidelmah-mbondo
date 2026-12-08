@@ -39,8 +39,8 @@ requirements.txt
 
 ## How to run
 ```bash
-git clone https://github.com/elmbondo/plp-capstone-c-fidelmah-mbondo.git
-cd plp-capstone-c-fidelmah-mbondo
+git clone https://github.com/elmbondo/plp-capstone-data-analytics-fidelmah-mbondo.git
+cd plp-capstone-data-analytics-fidelmah-mbondo
 pip install -r requirements.txt
 jupyter nbconvert --to notebook --execute --inplace notebooks/01_cleaning.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/02_eda.ipynb
