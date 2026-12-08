@@ -1,3 +1,13 @@
+"""Cleaning pipeline for the World Bank health indicators extract.
+
+Usage in a notebook:
+
+    from src.cleaning import clean_wdi
+    tables, log = clean_wdi(raw)
+
+`raw` is the DataFrame exactly as read from the World Bank CSV.
+"""
+
 import numpy as np
 import pandas as pd
 
@@ -53,6 +63,18 @@ COUNTRY_LOOKUP = {
 
 def clean_wdi(raw):
     """Clean the World Bank extract and split it into three related tables.
+
+    The raw data is never changed. The function works on a copy and applies
+    these rules in order:
+      1. drop the blank and footer rows at the bottom of the file
+      2. turn the wide year columns into one row per country, indicator and year
+      3. convert the ".." placeholders to real missing values (not filled in)
+      4. remove repeated country, indicator and year rows
+      5. tidy country names and attach the sub-region lookup
+      6. set impossible values to missing (outside the valid range)
+      7. flag, but keep, suspiciously large year-on-year jumps
+      8. report how up to date each indicator is
+
     Returns (tables, log). tables is a dict with the DataFrames
     countries, indicators and observations. log is a list of plain-English messages.
     """
@@ -137,6 +159,8 @@ def clean_wdi(raw):
 
 def to_panel(tables):
     """One row per country and year, one column per indicator (short names).
+
+    A convenience view for charts and statistics. Missing values stay missing.
     """
     obs = tables["observations"].merge(tables["indicators"][["indicator_code", "short_name"]], on="indicator_code")
     panel = obs.pivot_table(index=["country_code", "year"], columns="short_name", values="value", aggfunc="first")
