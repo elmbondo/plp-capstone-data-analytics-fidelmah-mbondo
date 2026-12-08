@@ -1,0 +1,11 @@
+pandas
+numpy
+scipy
+matplotlib
+seaborn
+openpyxl
+nbformat
+nbclient
+ipykernel
+jupyter
+nbconvert
