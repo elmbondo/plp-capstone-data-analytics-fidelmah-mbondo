@@ -49,7 +49,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/03_analysis.ipynb
 Run the notebooks in order: notebook 01 creates `data/health.db`, which 02 and 03 read.
 
 ## Dashboard
-Live Looker Studio dashboard: **ADD LINK HERE** (source: `data/processed/health_dashboard_data.csv`).
+Live Looker Studio dashboard: **[ADD LINK HERE](https://datastudio.google.com/reporting/9f79e4a5-4f46-4e9f-9241-c26a40822ffd)** (source: `data/processed/health_dashboard_data.csv`).
 
 ## Author
 Fidelmah Nthambi Mbondo | PLP Data Analytics, 1 Million Devs Cohort | GitHub: [elmbondo](https://github.com/elmbondo)
