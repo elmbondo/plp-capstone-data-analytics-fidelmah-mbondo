@@ -167,4 +167,5 @@ def to_panel(tables):
     panel.columns.name = None
     panel = panel.reset_index().merge(tables["countries"], on="country_code", how="left")
     cols = ["country_code", "country_name", "iso2", "sub_region", "year"] + [v[0] for v in INDICATORS.values()]
-    return panel[cols].sort_values(["country_name", "year"]).reset_index(drop=True)
+    # --- reindex so an indicator with no rows still shows up as an empty column ---
+    return panel.reindex(columns=cols).sort_values(["country_name", "year"]).reset_index(drop=True)
