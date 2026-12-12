@@ -9,3 +9,10 @@ nbclient
 ipykernel
 jupyter
 nbconvert
+fastapi
+uvicorn
+streamlit>=1.68.0
+altair
+requests
+httpx
+pytest
