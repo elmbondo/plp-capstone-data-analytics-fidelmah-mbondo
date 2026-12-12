@@ -1,43 +1,65 @@
-# Demo script (6 minutes)
+# Demo script
 
-Before you start: open `/health` on the API a few minutes earlier so the free server is awake. Have these tabs ready: the Streamlit app, the API `/docs` page, the GitHub repo, and a terminal in the project folder.
+Roughly 6 minutes.
 
-## 0:00 to 0:45  The problem
+Before recording, open these tabs in order: the slides PDF, the Streamlit app, the API docs page, the GitHub Actions page, and src/analysis.py. Open the API /health page a few minutes earlier so the free server is awake.
 
-"A health funder can back only a few countries in the next round. Child mortality in Africa has fallen a lot, but unevenly. My question: which countries should come first, and is routine immunisation the right lever? I used real World Bank data for 30 African countries from 2000 to 2023."
+## Opening [slide 1]
 
-## 0:45 to 1:45  What the data says
+Hello, I'm Fidelmah Mbondo. This is my capstone, Child Survival in Africa: where to act first. It's a data pipeline, an API and a web app, all built on World Bank data.
 
-- "Median under-5 mortality fell 56%, from 128.5 to 48.9 per 1,000, but only 4 countries meet the global target of 25."
-- "Immunisation has stalled: median DPT coverage is 89.5% in both 2019 and 2023."
-- "Countries with higher DPT coverage have lower mortality, and that holds after allowing for income: 10 more points of DPT goes with about 17% lower mortality."
-- "So my recommendation is five countries first: Nigeria, Chad, South Sudan, DR Congo and Liberia. This shows association, not proof of cause."
+## The question and the answer [slide 2]
 
-## 1:45 to 2:30  How it is built
+Here's the problem. A funder can only back a few countries. So which ones come first, and is immunisation the right thing to focus on?
 
-"The raw file goes through one cleaning function that keeps a log. A shared analysis module holds the priority rule and the model. A FastAPI backend serves it as JSON, and a Streamlit frontend calls that API. They are deployed separately, so both are public."
+I looked at 30 African countries from 2000 to 2023. Child mortality has dropped 56 percent, but only 4 countries have reached the global target. Immunisation has stalled. Median coverage was 89.5 percent in 2019 and it's still 89.5 percent in 2023. Countries with higher coverage tend to have lower mortality, even after accounting for income. That's an association, not proof of cause.
 
-## 2:30 to 4:30  Live demo (the advanced feature)
+So my recommendation is to start with Nigeria, Chad, South Sudan, DR Congo and Liberia.
 
-1. **Overview tab.** Show the four numbers and change the sub-region filter to Western Africa.
-2. **Priority countries tab.** "Ten countries meet my rule: mortality above 50 and DPT below 90%." Click the CSV download.
-3. **What-if tool, the advanced feature.** Select Nigeria and set the target to 90. "Nigeria is at 67% coverage. If it reached 90%, mortality could fall from 116.8 to about 75, or to about 99 on the cautious side." Move the slider to 100, then pick Algeria to show "already at target".
-4. **The backend.** Switch to the API `/docs` page, open `/scenario`, try `NGA` and `90`, and show the same numbers. "The frontend is only showing what the API returns."
+## How it works [slide 3]
 
-## 4:30 to 5:30  Tests and code
+The raw World Bank file goes through one cleaning step, then a shared analysis module. A FastAPI backend serves the results, and a Streamlit app calls that API. Both are deployed and public.
 
-1. In the terminal run `python -m pytest`. "57 tests pass: unit tests on the cleaning function and the priority rule, and end-to-end tests from the raw CSV to the API to the app."
-2. Open `src/analysis.py`. Show `assign_tier` and `what_if`. "The cautious estimate uses the end of the confidence interval closest to zero, so the tool never overstates the effect."
-3. "I also broke the code on purpose, changing a threshold, and the tests failed, so they do protect the logic."
+One thing about the data. The World Bank file uses two dots for missing values. I turned those into proper blanks and logged every change. I didn't fill the gaps with guesses, because made-up numbers would look like real data.
 
-## 5:30 to 6:00  Limits and next steps
+## The live app [Streamlit tab, Overview]
 
-"These are country averages, they show association and not cause, and the numbers are modelled estimates. Next I would add district-level data, and use the tool with a funder to test it against what they know on the ground."
+This is the live app. The Overview shows the headline numbers, and I can filter by sub-region. 
 
-## Likely questions
+## Priority countries [Priority countries tab]
 
-- **Why did you not fill in the missing data?** A guess would look like real data. Skilled births was 76% missing, so I left it out of the tests.
-- **Why a rank-based test?** Mortality is skewed and there are only 30 countries.
-- **Is the what-if a forecast?** No. It is an upper-bound illustration from a cross-country model.
-- **Why two deployments?** So the backend is a public service that any other tool could call, and the frontend is only one client of it.
-- **What was hardest?** Choose your real answer. For example: making sure the app, the API and the notebooks all gave the same numbers, which is why the tests compare them.
+These ten countries meet my rule: mortality above 50 and immunisation coverage below 90 percent. The first five are Tier 1, where mortality is above 75. 
+
+## What-if tool [What-if tool tab]
+
+This is my advanced feature. Nigeria is at 67 percent coverage. If it reached 90, the best estimate brings mortality down from 116.8 to about 75. The cautious estimate, which uses the safer end of the confidence interval, gives about 99. 
+
+If a country is already above the target, the tool says nothing would change. This is an upper-bound illustration, not a forecast.
+
+## Country explorer [Country explorer tab]
+
+The last tab is the country explorer. I pick a country, here Chad, and see its mortality and immunisation trend since 2000. A funder can check the story behind each number.
+
+## The API [API docs tab]
+
+The app is just one user of the API. Same numbers, returned as data. Any other tool could use this service.
+
+## Tests [GitHub Actions tab, then src/analysis.py]
+
+I wrote 57 tests that run on every push to GitHub. The green tick means they pass.
+
+The priority rule and the what-if estimate are tested at the edges, for example that a mortality of exactly 75 is not above 75. I also checked the tests by breaking the code on purpose, and they failed, so they do protect the logic.
+
+## Close [slide 7]
+
+The hardest part was making sure the notebooks, the API and the app all gave the same numbers. That's why I wrote tests that compare them.
+
+The limits: these are country averages, they show association and not cause, and Sudan's immunisation drop from 84 to 51 percent in 2023 needs checking. Next, I'd add district-level data and test the tool with a funder.
+
+Thanks for watching. The code and documentation are in my repository.
+
+## Questions that might come up
+
+- Why not fill in the missing data? A guess would look like real data.
+- Is the what-if a forecast? No, it's an upper-bound illustration.
+- Why two deployments? Any other tool can call the API.
