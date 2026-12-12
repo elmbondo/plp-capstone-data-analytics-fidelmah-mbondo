@@ -8,8 +8,8 @@ PLP Data Analytics Capstone, solo project. An end-to-end analysis of World Bank 
 
 | What | Link |
 |---|---|
-| Web app (frontend) | **ADD STREAMLIT APP URL** |
-| API (backend) | **ADD RENDER API URL** (interactive docs at `/docs`) |
+| Web app (frontend) | **https://child-survival-africa.streamlit.app/** |
+| API (backend) | **https://child-survival-africa-api.onrender.com** (interactive docs at `/docs`) |
 | Looker Studio dashboard | https://datastudio.google.com/reporting/9f79e4a5-4f46-4e9f-9241-c26a40822ffd |
 
 ## Business problem
